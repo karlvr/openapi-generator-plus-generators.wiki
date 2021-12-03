@@ -34,3 +34,8 @@ Parsing the response to turn it into model objects can ensure that the response 
 
 Compare this with the JavaScript / TypeScript possible approach of simply deserialising the JSON into objects, where any properties received will be present at runtime, possibly resulting in unexpected behaviour. Furthermore native types may be used for date and time values (although the built-in native types are poor).
 
+### Validated responses
+
+Validating API responses is a useful addition to a client to ensure that the API contract is upheld by the server. API requests can be rejected like a network error occurred, to prevent invalid data reaching the application.
+
+Validation should not include additional properties, as additional properties are often added to an API without versioning if they are known or thought not to cause faults in existing API clients. Additional properties should however be filtered out, as above, so they do not exist in application code at runtime.
