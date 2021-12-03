@@ -17,3 +17,11 @@ Some languages (eg. TypeScript) don’t support type-safe exceptions or errors. 
 Safety from unknown enum values being received is important as APIs evolve, and a new enum value is sometimes added without versioning the API (because versioning is a pain). Handling unknown enum values as a first-class part of an API protects client applications from unexpected behaviour or crashes when new values are introduced.
 
 An API enum should have an Unknown option, and ideally a way to discover the original unknown value.
+
+### Swift
+
+Swift’s native enums support associated values, so an unknown enum value can contain the actual value received so it can be inspected in code at runtime.
+
+### Other
+
+Languages that don’t have enums with associated values would need an alternative to providing access to the unknown enum value. In order to avoid breaking the convenience of using native enums, the raw enum value could be made available on the original object as a string.
